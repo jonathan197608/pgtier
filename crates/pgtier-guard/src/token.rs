@@ -3,7 +3,7 @@
 //! 为什么不用 AST 遍历：`sqlparser` 的 `visitor` 特性会引入 `sqlparser_derive`
 //! 依赖，而本 crate 的发布约束是「只依赖 `sqlparser` + `blake3`」。这里的扫描器
 //! 只服务于两个便宜的判断——**语句条数**与**粗表清单**；任何需要精确语义的地方
-//! （改写、谓词定位）都走 AST（[`crate::analyze`]）。
+//! （改写、谓词定位）都走 AST（[`crate::analyze()`]）。
 //!
 //! 已知限制（够用即止，遇到就补）：
 //! - 不解析 dollar-quoted 字符串（`$$…$$`），出现即按普通符号处理；

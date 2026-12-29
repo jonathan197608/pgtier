@@ -6,9 +6,9 @@
 //! - 只依赖 `sqlparser` 与 `blake3`，可被 宿主项目注入检查的规则内核直接替换实现。
 //!
 //! 三层产物：
-//! 1. [`analyze`]：语句形状（DML/DDL/其他）、涉及的表、语句条数、指纹；
+//! 1. [`analyze()`]：语句形状（DML/DDL/其他）、涉及的表、语句条数、指纹；
 //! 2. [`check`]：注入分级（Clean / Suspicious / Blocked），带稳定 reason 码；
-//! 3. [`fingerprint`]：归一化后的 blake3 指纹，供 `pgtier_stats` 归并命中。
+//! 3. [`fingerprint()`]：归一化后的 blake3 指纹，供 `pgtier_stats` 归并命中。
 
 mod analyze;
 mod error;

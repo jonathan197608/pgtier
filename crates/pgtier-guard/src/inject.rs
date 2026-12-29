@@ -72,7 +72,7 @@ impl Reason {
 }
 
 /// 网关自己发起的内部语句（建槽、促升、补导、清空）不受本判定约束：
-/// 它们由 [`crate::analyze`] 产出的 AST 重新生成，客户端文本不参与拼接。
+/// 它们由 [`crate::analyze()`] 产出的 AST 重新生成，客户端文本不参与拼接。
 pub fn check(sql: &str) -> InjectVerdict {
     if sql.len() > 1024 * 1024 {
         return InjectVerdict::blocked(Reason::TooLong);
