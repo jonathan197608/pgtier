@@ -1,0 +1,16 @@
+[package]
+name = "pgtier-guard"
+description = "纯 SQL 分析与注入分级内核（只依赖 sqlparser + blake3）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "../../README.md"
+keywords = ["sql", "linter", "security", "postgresql"]
+categories = ["development-tools", "database"]
+
+[dependencies]
+sqlparser.workspace = true
+blake3.workspace = true

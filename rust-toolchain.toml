@@ -1,0 +1,4 @@
+# CI 与本机用同一套组件；版本不写死，避免 upstream 新 stable 上线时本地先炸
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]

@@ -1,0 +1,48 @@
+[workspace]
+members = ["crates/pgtier-guard", "crates/pgtier", "crates/pgtier-cli"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"   # 由 clap 4.6 的 MSRV 决定（sqlx 0.8 / sqlparser 0.51 更低）
+license = "Apache-2.0"
+authors = ["pgtier maintainers"]
+repository = "https://github.com/jonathan197608/pgtier"
+homepage = "https://github.com/jonathan197608/pgtier"
+
+[workspace.dependencies]
+# 与既有项目 host_app 对齐的版本（sqlx 0.8 / sqlparser 0.51 / tokio 1.x）
+sqlparser = "0.51"
+blake3 = "1"
+chrono = { version = "0.4", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+log = "0.4"
+clap = { version = "=4.6.7", features = ["derive"] }   # 锁到本地离线缓存已有版本
+tokio = { version = "1.38", features = [
+    "rt-multi-thread",
+    "macros",
+    "net",
+    "io-util",
+    "time",
+    "sync",
+    "signal",
+] }
+sqlx = { version = "0.8", default-features = false, features = [
+    "runtime-tokio-rustls",
+    "postgres",
+    "chrono",
+] }
+
+pgtier = { path = "crates/pgtier", version = "0.1.0" }
+pgtier-guard = { path = "crates/pgtier-guard", version = "0.1.0" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 16
+panic = "unwind"
+strip = true
+debug = false

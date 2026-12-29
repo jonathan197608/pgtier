@@ -1,0 +1,10 @@
+/target
+**/*.rs.bk
+Cargo.lock.bak
+
+# 本地演练与凭据，一律不入库
+.env
+*.local.toml
+/tmp/
+/out/
+/pv/

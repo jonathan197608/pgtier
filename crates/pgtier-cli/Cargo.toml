@@ -1,0 +1,22 @@
+[package]
+name = "pgtier-cli"
+description = "duck：PG 季表网关的运维面（建池、翻季、下沉、审计、修复、授权扫描）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "../../README.md"
+keywords = ["postgresql", "cli", "database", "operations"]
+categories = ["command-line-utilities", "database"]
+
+[dependencies]
+pgtier.workspace = true
+pgtier-guard.workspace = true
+clap.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+log.workspace = true
+chrono.workspace = true

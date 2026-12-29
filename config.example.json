@@ -1,0 +1,10 @@
+{
+  "schema": "app",
+  "app_role": "app_all",
+  "role_rw": "app_rw",
+  "role_ro": "app_ro",
+  "families": ["t_main", "t_aux"],
+  "classes": { "t_main": "A", "t_aux": "B" },
+  "plan_start_quarter": "23q1",
+  "in_library_quarters": 4
+}

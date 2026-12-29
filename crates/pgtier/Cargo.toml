@@ -1,0 +1,23 @@
+[package]
+name = "pgtier"
+description = "PostgreSQL 协议级季表网关：写落壳、行促升、点读直达（进程内端点，无对外端口）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "../../README.md"
+keywords = ["postgresql", "database", "proxy", "sharding", "partitioning"]
+categories = ["database"]
+
+[dependencies]
+pgtier-guard.workspace = true
+sqlparser.workspace = true
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+log.workspace = true
+tokio.workspace = true
+sqlx.workspace = true
